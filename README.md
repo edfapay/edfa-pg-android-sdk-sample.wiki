@@ -1,4 +1,5 @@
 
+
 # EdfaPay Payment Gateway Android SDK
 
 EdfaPay is a white-label payment software provider. Thanks to our 15+ years of experience in the
@@ -110,7 +111,7 @@ easily integrate the EdfaPay API Payment Platform for a specific merchant.
 > > ```
 > 
 > > **Payment with Card**
-> > ```dart
+> > ```kotlin
 > > import com.edfapg.sdk.toolbox.EdfaPayDesignType  
 > >import com.edfapg.sdk.toolbox.EdfaPayLanguage
 > >
@@ -122,22 +123,41 @@ easily integrate the EdfaPay API Payment Platform for a specific merchant.
 > >        .onTransactionSuccess((response){
 > >          print("onTransactionSuccess.response ===> ${response.toString()}");
 > >
-> >    }).onTransactionFailure((response){
-> >      print("onTransactionFailure.response ===> ${response.toString()}");
+> >    		}).onTransactionFailure((response){
+> >      		print("onTransactionFailure.response ===> ${response.toString()}");
 > >
-> >    }).onError((error){
-> >      print("onError.response ===> ${error.toString()}");
+> >    		}).onError((error){
+> >      		print("onError.response ===> ${error.toString()}");
 > >
-> >    }).initialize(context);
+> >    		}).initialize(this, onError = {}, onPresent = {})
 > > ```
 >
->
+> **Payment without  Card**
+> >  ```kotlin
+>> 	val card = EdfaPgCard("5415129693453068", 3, 2026, "123") 
+>> 
+>>  EdfaPayWithCardDetails(this)  
+>>    .setOrder(order)  
+>>    .setPayer(payer)  
+>>    .setCard(card)  
+>>    .onTransactionFailure { res, data ->  
+>>  			print("$res $data")  
+>>        		Toast.makeText(this, "Transaction Failure", Toast.LENGTH_LONG).show()  
+>>    		}.onTransactionSuccess { res, data ->  
+>>  			print("$res $data")  
+>>        		Toast.makeText(this, "Transaction Success", Toast.LENGTH_LONG).show()  
+>>    		} .initialize(  
+>>        		onError = {  
+>>  			Toast.makeText(this, "onError $it", Toast.LENGTH_LONG).show()  
+>>        	},  
+>>        		onPresent = {  
+>>  			} )
 > ### Addon's
 > > **Create [EdfaPgSaleOrder](https://github.com/edfapay/edfa-pg-android-sdk/blob/master/edfa-pg-sdk/src/main/java/com/edfapg/sdk/model/request/order/EdfaPgSaleOrder.kt) ` & ` [EdfaPgPayer](https://github.com/edfapay/edfa-pg-android-sdk/blob/master/edfa-pg-sdk/src/main/java/com/edfapg/sdk/model/request/payer/EdfaPgPayer.kt)
 > > 
 > > **Create `EdfaPgSaleOption` Model**
 > > ```dart
-> >     final saleOption = EdfaPgSaleOption(
+> >     val saleOption = EdfaPgSaleOption(
 > >         channelId = "channel-id-here", // channel-id if its enable for merchant
 > >         recurringInit = true // Make sure recurring is enabled for merchant and [true=if want to do recurring, false=if don't want do recurring]
 > >     )
@@ -362,3 +382,4 @@ Email: [support@edfapay.sa](mailto:support@edfapay.sa)
 7637 Othman Bin Affan St., 2123 Al Ezdihar Dist., 12487 Riyadh, Riyadh, Saudi Arabia
 
 © 2022 - 2023 EdfaPay. All rights reserved.
+	
