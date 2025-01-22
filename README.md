@@ -19,7 +19,8 @@ easily integrate the EdfaPay API Payment Platform for a specific merchant.
 > ```groovy
 >  implementation 'com.github.edfapay:edfa-pg-android-sdk:$VERSION' //check jetpack.io for latest version
 >
-> You must add the `jitpack` repository support to the **Gradle** to access and download the native dependency. 
+> You must add the `jitpack` repository support to 
+> the **Gradle** to access and download the native dependency.
 >
 > Add below to the `./android/build.gradle` of your project
 > 
