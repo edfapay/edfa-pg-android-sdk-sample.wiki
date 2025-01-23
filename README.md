@@ -145,7 +145,7 @@ easily integrate the EdfaPay API Payment Platform for a specific merchant.
 > >    		}).initialize(this, onError = {}, onPresent = {})
 > > ```
 >
-> **Payment without  Card**
+> **Payment with Card Details**
 > >  ```kotlin
 >> val card = EdfaPgCard(number = "5294069168715897", 
 >>                        expireMonth = 3, expireYear = 2026, cvv = "049")
