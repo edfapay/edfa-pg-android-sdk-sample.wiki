@@ -80,12 +80,12 @@ easily integrate the EdfaPay API Payment Platform for a specific merchant.
 >  `PAYMENT_URL`: Backend APIs URL
 > 
 > ```kotlin
->        EdfaPgSdk.init(
->             this,
->             MERCHANT_KEY,
->             MERCHANT_PASSWORD,
->             PAYMENT_URL
->         )
+>     EdfaPgSdk.init(
+>         this,
+>         MERCHANT_KEY,
+>         MERCHANT_PASSWORD,
+>         PAYMENT_URL
+>     )
 > ```
 
 > [!TIP]
